@@ -35,13 +35,14 @@ Intel Core i5-10400F CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
 
 Runtime=.NET 6.0
 ```
-|                                  Method |      Mean |    Error |   StdDev |   Gen0 | Allocated |   Notes   |
-|---------------------------------------- |----------:|---------:|---------:|-------:|----------:|----------:|
-|                      PreKnowedTypesExpr |  11.65 ns | 0.191 ns | 0.160 ns | 0.0115 |      72 B |When class type and property type pre-knowed at compile time and cache is single-object|
-|                  Reflection_GetProperty | 114.72 ns | 1.908 ns | 1.785 ns | 0.0114 |      72 B |
-|                    GetPropValue_objects |  24.15 ns | 0.524 ns | 0.604 ns | 0.0115 |      72 B |When return type and object type uknown (runtime)|
-|            GetPropValue_ReturnTypeKnown |  42.73 ns | 0.842 ns | 0.703 ns | 0.0268 |     168 B |When only return type is known|
-|   GetPropValue_HostType_ReturnTypeKnown |  44.64 ns | 0.800 ns | 0.668 ns | 0.0255 |     160 B |When return type and object type is known at compile time|
+|                                  Method |       Mean |     Error |    StdDev |   Gen0 | Allocated |   Notes   |
+|---------------------------------------- |-----------:|----------:|----------:|-------:|----------:|----------:|
+|                      PreKnowedTypesExpr |   7.140 ns | 0.1992 ns | 0.1863 ns | 0.0038 |      24 B |When class type and property type pre-knowed at compile time and cache is single-object|
+|                  Reflection_GetProperty | 103.186 ns | 0.6418 ns | 0.5011 ns | 0.0038 |      24 B |
+|                    GetPropValue_objects |  17.372 ns | 0.1563 ns | 0.1220 ns | 0.0038 |      24 B |When return type and object type uknown (runtime)|
+|            GetPropValue_ReturnTypeKnown |  37.724 ns | 0.7981 ns | 1.0655 ns | 0.0191 |     120 B |When only return type is known|
+| GetPropValue_HostTypeAndReturnTypeKnown |  40.142 ns | 0.8036 ns | 0.8252 ns | 0.0178 |     112 B |When return type and object type is known at compile time|
+
 
 ## `SetPropValue` vs GetProperty.SetValue
 ```
@@ -53,11 +54,12 @@ Intel Core i5-10400F CPU 2.90GHz, 1 CPU, 12 logical and 6 physical cores
 
 Runtime=.NET 6.0
 ```
+
 |                    Method |      Mean |    Error |   StdDev |   Gen0 | Allocated |   Notes   |
 |-------------------------- |----------:|---------:|---------:|-------:|----------:|----------:|
-|    Reflection_SetProperty | 128.63 ns | 1.548 ns | 1.292 ns | 0.0138 |      88 B |
-|              SetPropValue |  39.39 ns | 0.514 ns | 0.456 ns | 0.0306 |     192 B |
-|     SetPropValueConverted |  58.62 ns | 0.921 ns | 0.946 ns | 0.0343 |     216 B |When value is another type of property and `Convert.ChangeType` called|
-|     SetPropValueEnumParse | 187.88 ns | 0.539 ns | 0.421 ns | 0.0343 |     216 B |When enum value setting in must be parsed with `Enum.Parse` method|
-| SetPropValueNullable_Null |  42.41 ns | 0.834 ns | 0.780 ns | 0.0268 |     168 B |Setting nullable property of `null`|
-|  SetPropValueNullable_Val |  52.08 ns | 0.732 ns | 0.784 ns | 0.0306 |     192 B |Setting nullable property of value|
+|    Reflection_SetProperty | 118.99 ns | 1.184 ns | 0.989 ns | 0.0038 |      24 B |
+|              SetPropValue |  32.04 ns | 0.208 ns | 0.184 ns | 0.0204 |     128 B |
+|     SetPropValueConverted |  55.55 ns | 1.113 ns | 1.093 ns | 0.0242 |     152 B |When value is another type of property and `Convert.ChangeType` called|
+|     SetPropValueEnumParse | 185.31 ns | 2.022 ns | 1.891 ns | 0.0241 |     152 B |When enum value setting in must be parsed with `Enum.Parse` method|
+| SetPropValueNullable_Null |  35.29 ns | 0.298 ns | 0.249 ns | 0.0166 |     104 B |Setting nullable property of `null`|
+|  SetPropValueNullable_Val |  43.68 ns | 0.275 ns | 0.215 ns | 0.0204 |     128 B |Setting nullable property of value|
